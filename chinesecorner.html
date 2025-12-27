@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinese Corner | Authentic Chinese Restaurant App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+        
+        :root {
+            --primary-bg: #0f0f0f;
+            --secondary-bg: #1a1a1a;
+            --accent-red: #d62828;
+            --accent-gold: #ffd166;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-muted: #888888;
+            --card-bg: #1e1e1e;
+            --shadow-glow: 0 0 20px rgba(214, 40, 40, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        section {
+            padding: 80px 20px;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-title span {
+            color: var(--accent-red);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-red);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            gap: 10px;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-red);
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .btn-primary:hover, .btn-primary:active {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(214, 40, 40, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-secondary:hover, .btn-secondary:active {
+            border-color: var(--accent-red);
+            transform: translateY(-3px);
+        }
+        
+        .btn i {
+            font-size: 1.2rem;
+        }
+        
+        /* Special Download Button Animation - ALL DOWNLOAD BUTTONS */
+        .download-btn-animation {
+            position: relative;
+            background: linear-gradient(135deg, #d62828, #ff4d4d, #d62828);
+            background-size: 200% 200%;
+            animation: gradient-shift 3s ease infinite;
+            box-shadow: 0 5px 15px rgba(214, 40, 40, 0.4);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .download-btn-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            background-size: 200% 200%;
+            animation: shine 3s ease infinite;
+            border-radius: 12px;
+            z-index: -1;
+        }
+        
+        .download-btn-animation::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #d62828, #ff8c8c, #d62828, #ff8c8c);
+            background-size: 400% 400%;
+            animation: border-glow 4s linear infinite;
+            border-radius: 14px;
+            z-index: -2;
+            filter: blur(8px);
+            opacity: 0.7;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes shine {
+            0%, 100% { background-position: -100% -100%; }
+            50% { background-position: 200% 200%; }
+        }
+        
+        @keyframes border-glow {
+            0%, 100% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+        }
+        
+        .download-btn-animation:hover, .download-btn-animation:active {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(214, 40, 40, 0.5);
+            animation: gradient-shift 1.5s ease infinite;
+        }
+        
+        /* Download icon animation */
+        .download-icon {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        
+        .download-btn-animation:hover .download-icon,
+        .download-btn-animation:active .download-icon {
+            animation: download-bounce 0.8s ease infinite;
+        }
+        
+        @keyframes download-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        /* Ripple effect for buttons */
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        /* Touch Feedback */
+        .touch-feedback {
+            animation: touch-feedback 0.3s ease;
+        }
+        
+        @keyframes touch-feedback {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(15, 15, 15, 0.9), rgba(15, 15, 15, 0.95)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231a1a1a"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23222" stroke-width="1"/></svg>');
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(214, 40, 40, 0.2) 0%, rgba(214, 40, 40, 0) 70%);
+            top: 10%;
+            right: 10%;
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 0;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        .hero h1.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s 0.2s, transform 0.8s 0.2s;
+        }
+        
+        .hero p.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s 0.4s, transform 0.8s 0.4s;
+        }
+        
+        .hero-buttons.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .logo {
+            font-size: 3rem;
+            color: var(--accent-red);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        .logo.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+            -webkit-touch-callout: none;
+            user-select: none;
+        }
+        
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .feature-card:hover, .feature-card:active {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), var(--shadow-glow);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(214, 40, 40, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--accent-red);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: var(--text-secondary);
+        }
+        
+        /* Screenshots Section - Touch Responsive */
+        .screenshots {
+            background-color: var(--secondary-bg);
+            position: relative;
+        }
+        
+        .slider-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: pan-y;
+        }
+        
+        .slider {
+            display: flex;
+            gap: 30px;
+            padding: 30px 0;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: grab;
+        }
+        
+        .slider:active {
+            cursor: grabbing;
+        }
+        
+        .slider-item {
+            min-width: 280px;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateX(50px);
+            -webkit-touch-callout: none;
+            user-select: none;
+        }
+        
+        .slider-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slider-item:hover, .slider-item:active {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .phone-frame {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 2px #333;
+            height: 500px;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+        }
+        
+        .phone-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 20px;
+        }
+        
+        .screenshot-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+            touch-action: manipulation;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #333;
+            cursor: pointer;
+            transition: var(--transition);
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .slider-dot.active {
+            background-color: var(--accent-red);
+            transform: scale(1.2);
+        }
+        
+        .slider-dot:active {
+            transform: scale(0.9);
+        }
+        
+        /* How It Works Section */
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 50px auto 0;
+            position: relative;
+        }
+        
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-red), transparent);
+            z-index: 0;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 15px;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .step.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent-red), #b02323);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .step h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .step p {
+            color: var(--text-secondary);
+        }
+        
+        /* Order & Contact Section */
+        .order-contact {
+            background-color: var(--secondary-bg);
+            text-align: center;
+        }
+        
+        .order-info {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            background: rgba(26, 26, 26, 0.7);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-red);
+        }
+        
+        .order-info h3 {
+            color: var(--accent-red);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            text-align: left;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-item i {
+            color: var(--accent-red);
+            font-size: 1.2rem;
+            min-width: 25px;
+        }
+        
+        .info-item span {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        
+        .order-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .pulse-btn {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(214, 40, 40, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(214, 40, 40, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(214, 40, 40, 0);
+            }
+        }
+        
+        /* Map Section */
+        .map-container {
+            max-width: 900px;
+            margin: 50px auto 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        .map-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .map-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            z-index: 10;
+            border-top: 2px solid var(--accent-red);
+        }
+        
+        .map-info-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .map-info h3 {
+            color: var(--accent-red);
+            margin-bottom: 8px;
+            font-size: 1.4rem;
+        }
+        
+        .map-address {
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        
+        .map-hours {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
+            background: rgba(214, 40, 40, 0.1);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-red);
+            margin-top: 10px;
+        }
+        
+        .map-hours i {
+            color: var(--accent-red);
+            font-size: 1.1rem;
+        }
+        
+        .map-hours span {
+            font-weight: 500;
+        }
+        
+        .directions-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: var(--accent-red);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        
+        .directions-btn:hover, .directions-btn:active {
+            background: #b02323;
+            transform: translateY(-2px);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            padding: 50px 20px 30px;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover, .footer-links a:active {
+            color: var(--accent-red);
+        }
+        
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .steps::before {
+                display: none;
+            }
+            
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step {
+                max-width: 300px;
+            }
+            
+            .order-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .map-info {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .map-info-content {
+                min-width: 100%;
+            }
+            
+            .map-hours {
+                justify-content: center;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .order-info {
+                padding: 20px;
+            }
+            
+            .phone-frame {
+                height: 400px;
+                border-radius: 20px;
+            }
+            
+            .phone-frame img {
+                border-radius: 15px;
+            }
+            
+            .slider-item {
+                padding: 12px;
+            }
+        }
+        
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--accent-red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Touch Responsive Animations */
+        @media (hover: none) and (pointer: coarse) {
+            .feature-card:hover, .slider-item:hover, .btn:hover {
+                transform: none !important;
+            }
+            
+            .feature-card:active, .slider-item:active, .btn:active {
+                transform: scale(0.97) !important;
+                transition: transform 0.1s ease !important;
+            }
+            
+            .download-btn-animation:hover {
+                transform: none;
+            }
+            
+            .download-btn-animation:active {
+                transform: scale(0.95);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="logo" id="logo">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h1 id="hero-title">Chinese Corner</h1>
+                <p id="hero-tagline">Authentic Chinese Restaurant App - Order directly, skip the middleman</p>
+                
+                <div class="hero-buttons" id="hero-buttons">
+                    <!-- Download Button with NEW GitHub Raw Link -->
+                    <a href="https://raw.githubusercontent.com/printyhubofc-ai/chinese-corner-app1/refs/heads/main/Chinese%20Corner.apk" class="btn btn-primary download-btn-animation" id="download-btn" target="_blank">
+                        <i class="fas fa-download download-icon"></i> Download APK
+                    </a>
+                    <!-- WhatsApp Button -->
+                    <a href="https://api.whatsapp.com/send?phone=9365709734&text=Hi%2C%20I%20would%20like%20to%20place%20an%20order%20from%20Chinese%20Corner" class="btn btn-secondary whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp Order
+                    </a>
+                    <!-- Call Button -->
+                    <a href="tel:9365709734" class="btn btn-secondary call-btn">
+                        <i class="fas fa-phone"></i> Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title" id="features-title">Why Choose <span>Chinese Corner</span></h2>
+            <div class="features-grid">
+                <div class="feature-card" id="feature1">
+                    <div class="feature-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Authentic Flavors</h3>
+                    <p>Experience traditional Chinese recipes crafted by our master chefs using authentic ingredients.</p>
+                </div>
+                
+                <div class="feature-card" id="feature2">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Fast Ordering</h3>
+                    <p>Order directly through our app with no middleman for faster preparation and delivery.</p>
+                </div>
+                
+                <div class="feature-card" id="feature3">
+                    <div class="feature-icon">
+                        <i class="fas fa-users-slash"></i>
+                    </div>
+                    <h3>No Middleman</h3>
+                    <p>Direct restaurant-to-customer connection means lower prices and fresher food.</p>
+                </div>
+                
+                <div class="feature-card" id="feature4">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync"></i>
+                    </div>
+                    <h3>Live Menu</h3>
+                    <p>Real-time menu updates with current availability and daily specials.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Screenshots Section -->
+    <section class="screenshots" id="screenshots">
+        <div class="container">
+            <h2 class="section-title" id="screenshots-title">App <span>Screenshots</span></h2>
+            
+            <div class="slider-container" id="slider-container">
+                <div class="slider" id="slider">
+                    <!-- Screenshot 1 - Placeholder images -->
+                    <div class="slider-item" id="screenshot1">
+                        <div class="phone-frame">
+                            <img src="https://via.placeholder.com/300x500/333333/ffffff?text=Screenshot+1" alt="Chinese Corner App Screenshot 1" class="screenshot-img" id="screenshot-img-1">
+                        </div>
+                    </div>
+                    
+                    <!-- Screenshot 2 -->
+                    <div class="slider-item" id="screenshot2">
+                        <div class="phone-frame">
+                            <img src="https://via.placeholder.com/300x500/333333/ffffff?text=Screenshot+2" alt="Chinese Corner App Screenshot 2" class="screenshot-img" id="screenshot-img-2">
+                        </div>
+                    </div>
+                    
+                    <!-- Screenshot 3 -->
+                    <div class="slider-item" id="screenshot3">
+                        <div class="phone-frame">
+                            <img src="https://via.placeholder.com/300x500/333333/ffffff?text=Screenshot+3" alt="Chinese Corner App Screenshot 3" class="screenshot-img" id="screenshot-img-3">
+                        </div>
+                    </div>
+                    
+                    <!-- Screenshot 4 -->
+                    <div class="slider-item" id="screenshot4">
+                        <div class="phone-frame">
+                            <img src="https://via.placeholder.com/300x500/333333/ffffff?text=Screenshot+4" alt="Chinese Corner App Screenshot 4" class="screenshot-img" id="screenshot-img-4">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slider-nav" id="slider-nav">
+                    <div class="slider-dot active" data-index="0"></div>
+                    <div class="slider-dot" data-index="1"></div>
+                    <div class="slider-dot" data-index="2"></div>
+                    <div class="slider-dot" data-index="3"></div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 20px; color: var(--text-muted);">
+                <i class="fas fa-info-circle"></i> Upload your app screenshots to replace these placeholders
+            </p>
+        </div>
+    </section>
+    
+    <!-- How It Works Section -->
+    <section id="how-it-works">
+        <div class="container">
+            <h2 class="section-title" id="how-it-works-title">How It <span>Works</span></h2>
+            <div class="steps">
+                <div class="step" id="step1">
+                    <div class="step-number">1</div>
+                    <h3>Download & Install</h3>
+                    <p>Get the APK file directly from our website and install the app on your Android device.</p>
+                </div>
+                
+                <div class="step" id="step2">
+                    <div class="step-number">2</div>
+                    <h3>Browse Menu</h3>
+                    <p>Explore our authentic Chinese dishes with high-quality images and detailed descriptions.</p>
+                </div>
+                
+                <div class="step" id="step3">
+                    <div class="step-number">3</div>
+                    <h3>Customize & Order</h3>
+                    <p>Select your items, customize to your taste, and place your order directly through the app.</p>
+                </div>
+                
+                <div class="step" id="step4">
+                    <div class="step-number">4</div>
+                    <h3>Track & Enjoy</h3>
+                    <p>Track your order in real-time and enjoy fresh, authentic Chinese food delivered to you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Order & Contact Section -->
+    <section class="order-contact" id="order-contact">
+        <div class="container">
+            <h2 class="section-title" id="order-title">Order <span>Now</span></h2>
+            
+            <!-- Order Information with Address & Time -->
+            <div class="order-info fade-in" id="order-info">
+                <h3>Restaurant Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Umrangso, Dima Hasao, Assam 788931</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Open: 11:00 AM - 10:00 PM</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 93657 09734</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Monday - Sunday</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-buttons">
+                <!-- Download Button with NEW GitHub Raw Link -->
+                <a href="https://raw.githubusercontent.com/printyhubofc-ai/chinese-corner-app1/refs/heads/main/Chinese%20Corner.apk" class="btn btn-primary pulse-btn download-btn-animation" target="_blank">
+                    <i class="fas fa-download download-icon"></i> Download App Now
+                </a>
+                <!-- WhatsApp Button -->
+                <a href="https://api.whatsapp.com/send?phone=9365709734&text=Hi%2C%20I%20would%20like%20to%20place%20an%20order%20from%20Chinese%20Corner" class="btn btn-secondary whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                </a>
+                <!-- Call Button -->
+                <a href="tel:9365709734" class="btn btn-secondary call-btn">
+                    <i class="fas fa-phone"></i> Call to Order
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Map Section -->
+    <section id="location">
+        <div class="container">
+            <h2 class="section-title" id="location-title">Find <span>Us</span></h2>
+            <div class="map-container" id="map-container">
+                <div class="map-wrapper">
+                    <!-- Google Maps Embed for Assam Location -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3584.725086170494!2d92.93638777548677!3d26.03856109083831!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3745198f1a5b5b5b%3A0x2b2b5b5b5b5b5b5b!2sUmrangso%2C%20Dima%20Hasao%2C%20Assam%20788931!5e0!3m2!1sen!2sin!4v1698765432100!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Chinese Corner Assam Location">
+                    </iframe>
+                    
+                    <!-- Map Info Overlay -->
+                    <div class="map-info">
+                        <div class="map-info-content">
+                            <h3>Chinese Corner Restaurant</h3>
+                            <p class="map-address">Umrangso, Dima Hasao, Assam 788931, India</p>
+                            <div class="map-hours">
+                                <i class="fas fa-clock"></i>
+                                <span>Open: 11:00 AM - 10:00 PM (Mon-Sun)</span>
+                            </div>
+                            <a href="https://maps.app.goo.gl/o5hcPjty4dD6A5iPA" class="directions-btn" target="_blank">
+                                <i class="fas fa-directions"></i> Get Directions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#privacy-policy">Privacy Policy</a>
+                <a href="#terms">Terms & Conditions</a>
+                <a href="#contact">Contact Us</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Chinese Corner. All rights reserved.</p>
+                <p style="margin-top: 10px;">This is a direct restaurant app. No third-party delivery fees.</p>
+                <p style="margin-top: 5px; font-size: 0.8rem; color: var(--text-muted);">
+                    <i class="fas fa-map-marker-alt"></i> Umrangso, Dima Hasao, Assam 788931, India
+                </p>
+                <p style="margin-top: 5px; font-size: 0.8rem; color: var(--text-muted);">
+                    <i class="fas fa-clock"></i> Open: 11:00 AM - 10:00 PM (Monday to Sunday)
+                </p>
+                <p style="margin-top: 5px; font-size: 0.8rem; color: var(--text-muted);">
+                    <i class="fas fa-phone"></i> Call us: 9365709734
+                </p>
+                <p style="margin-top: 15px; font-size: 0.8rem; color: var(--accent-red);">
+                    <i class="fas fa-download"></i> APK Download: <a href="https://raw.githubusercontent.com/printyhubofc-ai/chinese-corner-app1/refs/heads/main/Chinese%20Corner.apk" style="color: var(--accent-red); text-decoration: underline;" target="_blank">Click to Download App</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Download Instructions Modal -->
+    <div id="download-instructions-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.9); display: none; justify-content: center; align-items: center; z-index: 10000;">
+        <div style="background-color: var(--card-bg); border-radius: 20px; padding: 40px; max-width: 500px; width: 90%; text-align: center; box-shadow: var(--shadow-glow);">
+            <h2 style="margin-bottom: 20px; color: var(--accent-red);">How to Download</h2>
+            <p style="margin-bottom: 30px; color: var(--text-secondary);">Follow these simple steps to download the app:</p>
+            
+            <div style="text-align: left; background: rgba(214, 40, 40, 0.1); padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+                <h4 style="color: var(--accent-red); margin-bottom: 15px;">Step-by-Step Guide:</h4>
+                <ol style="color: var(--text-secondary); padding-left: 20px;">
+                    <li style="margin-bottom: 10px;">
+                        <strong>Step 1:</strong> Click the "Download APK" button above
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <strong>Step 2:</strong> APK will <span style="color: var(--accent-red);">automatically start downloading</span>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <strong>Step 3:</strong> Go to Settings > Security > Enable "Unknown Sources"
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <strong>Step 4:</strong> Open the downloaded APK file and install
+                    </li>
+                </ol>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 15px; align-items: center;">
+                <!-- Direct Download via GitHub Raw -->
+                <a href="https://raw.githubusercontent.com/printyhubofc-ai/chinese-corner-app1/refs/heads/main/Chinese%20Corner.apk" class="btn btn-primary download-btn-animation" style="padding: 12px 30px; width: 100%; max-width: 300px;" target="_blank">
+                    <i class="fas fa-download download-icon"></i> Direct Download APK
+                </a>
+                
+                <!-- Advantages of GitHub Raw Link -->
+                <div style="text-align: left; background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 8px; width: 100%;">
+                    <h4 style="color: var(--accent-red); margin-bottom: 10px;">Benefits of GitHub Download:</h4>
+                    <ul style="color: var(--text-secondary); padding-left: 20px; font-size: 0.9rem;">
+                        <li><strong>No waiting time</strong> - Download starts immediately</li>
+                        <li><strong>No ads or redirects</strong> - Direct download link</li>
+                        <li><strong>Faster downloads</strong> - GitHub servers are fast and reliable</li>
+                        <li><strong>Always available</strong> - 24/7 access to download</li>
+                        <li><strong>File Name:</strong> Chinese Corner.apk (Latest Version)</li>
+                    </ul>
+                </div>
+                
+                <button onclick="closeInstructions()" class="btn" style="padding: 12px 30px; background: transparent; color: var(--text-secondary); border: 1px solid var(--text-muted); margin-top: 10px;">
+                    Close Instructions
+                </button>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-muted);">APK Version: Latest | File: Chinese Corner.apk | Android 8.0+</p>
+        </div>
+    </div>
+
+    <script>
+        // Function to show download instructions
+        function showDownloadInstructions() {
+            document.getElementById('download-instructions-modal').style.display = 'flex';
+            return false;
+        }
+        
+        // Function to close instructions
+        function closeInstructions() {
+            document.getElementById('download-instructions-modal').style.display = 'none';
+        }
+
+        // JavaScript for animations and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide loader after page loads
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+            
+            // Initialize elements for animation
+            const animatedElements = [
+                // Hero section
+                { element: document.getElementById('logo'), delay: 0 },
+                { element: document.getElementById('hero-title'), delay: 200 },
+                { element: document.getElementById('hero-tagline'), delay: 400 },
+                { element: document.getElementById('hero-buttons'), delay: 600 },
+                
+                // Features section
+                { element: document.getElementById('features-title'), delay: 0 },
+                { element: document.getElementById('feature1'), delay: 200 },
+                { element: document.getElementById('feature2'), delay: 300 },
+                { element: document.getElementById('feature3'), delay: 400 },
+                { element: document.getElementById('feature4'), delay: 500 },
+                
+                // Screenshots section
+                { element: document.getElementById('screenshots-title'), delay: 0 },
+                { element: document.getElementById('slider-container'), delay: 200 },
+                
+                // How it works section
+                { element: document.getElementById('how-it-works-title'), delay: 0 },
+                { element: document.getElementById('step1'), delay: 200 },
+                { element: document.getElementById('step2'), delay: 300 },
+                { element: document.getElementById('step3'), delay: 400 },
+                { element: document.getElementById('step4'), delay: 500 },
+                
+                // Order section
+                { element: document.getElementById('order-title'), delay: 0 },
+                { element: document.getElementById('order-info'), delay: 200 },
+                
+                // Map section
+                { element: document.getElementById('location-title'), delay: 0 },
+                { element: document.getElementById('map-container'), delay: 300 },
+            ];
+            
+            // Function to check if element is in viewport
+            function isElementInViewport(el) {
+                const rect = el.getBoundingClientRect();
+                return (
+                    rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.9 &&
+                    rect.bottom >= 0
+                );
+            }
+            
+            // Function to add visible class to elements in viewport
+            function animateOnScroll() {
+                animatedElements.forEach(item => {
+                    if (item.element && isElementInViewport(item.element)) {
+                        setTimeout(() => {
+                            item.element.classList.add('visible');
+                        }, item.delay);
+                    }
+                });
+            }
+            
+            // Initial animation check
+            animateOnScroll();
+            
+            // Add scroll event listener
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // Test NEW GitHub Raw link
+            function testNewGitHubLink() {
+                const newGithubUrl = "https://raw.githubusercontent.com/printyhubofc-ai/chinese-corner-app1/refs/heads/main/Chinese%20Corner.apk";
+                console.log("Testing NEW GitHub Raw link:", newGithubUrl);
+                console.log("New repository: printyhubofc-ai/chinese-corner-app1");
+                console.log("File: Chinese Corner.apk");
+                
+                // Update all download buttons with NEW GitHub Raw link
+                const downloadButtons = document.querySelectorAll('.download-btn-animation');
+                downloadButtons.forEach(button => {
+                    button.href = newGithubUrl;
+                    button.target = "_blank";
+                    console.log("Updated button href:", button.href);
+                });
+            }
+            
+            // Test on page load
+            setTimeout(testNewGitHubLink, 1500);
+            
+            // Optional: Show instructions when download button is clicked
+            const downloadButtons = document.querySelectorAll('.download-btn-animation');
+            downloadButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Optional: Uncomment to show instructions before redirecting
+                    // showDownloadInstructions();
+                    // e.preventDefault();
+                    
+                    console.log("NEW GitHub Raw download initiated");
+                    console.log("Download URL: https://raw.githubusercontent.com/printyhubofc-ai/chinese-corner-app1/refs/heads/main/Chinese%20Corner.apk");
+                    console.log("Repository: printyhubofc-ai/chinese-corner-app1");
+                    console.log("File: Chinese Corner.apk (Latest Version)");
+                });
+            });
+            
+            // Screenshot slider functionality
+            const slider = document.getElementById('slider');
+            const sliderDots = document.querySelectorAll('.slider-dot');
+            
+            if (slider && sliderDots.length > 0) {
+                let currentSlide = 0;
+                const slideWidth = 280 + 30;
+                
+                // Function to move slider
+                function moveSlider(index) {
+                    currentSlide = index;
+                    slider.style.transform = `translateX(${currentSlide * -slideWidth}px)`;
+                    
+                    // Update dots
+                    sliderDots.forEach((dot, i) => {
+                        if (i === currentSlide) {
+                            dot.classList.add('active');
+                        } else {
+                            dot.classList.remove('active');
+                        }
+                    });
+                }
+                
+                // Add click event to dots
+                sliderDots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => {
+                        moveSlider(index);
+                    });
+                });
+                
+                // Auto-slide
+                setInterval(() => {
+                    let nextSlide = currentSlide + 1;
+                    if (nextSlide >= sliderDots.length) {
+                        nextSlide = 0;
+                    }
+                    moveSlider(nextSlide);
+                }, 5000);
+            }
+            
+            // Ripple effect for buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    createRippleEffect(this, e);
+                });
+                
+                button.addEventListener('touchstart', function(e) {
+                    this.classList.add('touch-feedback');
+                    
+                    if (e.touches && e.touches[0]) {
+                        const touch = e.touches[0];
+                        createRippleEffect(this, { clientX: touch.clientX, clientY: touch.clientY });
+                    }
+                });
+                
+                button.addEventListener('touchend', function() {
+                    setTimeout(() => {
+                        this.classList.remove('touch-feedback');
+                    }, 300);
+                });
+            });
+            
+            function createRippleEffect(button, e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                
+                const rect = button.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                
+                button.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            }
+            
+            // Close instructions modal when clicking outside
+            const instructionsModal = document.getElementById('download-instructions-modal');
+            if (instructionsModal) {
+                instructionsModal.addEventListener('click', function(e) {
+                    if (e.target === instructionsModal) {
+                        closeInstructions();
+                    }
+                });
+            }
+            
+            // Add touch effects to feature cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.addEventListener('touchstart', function() {
+                    this.classList.add('touch-feedback');
+                });
+                
+                card.addEventListener('touchend', function() {
+                    setTimeout(() => {
+                        this.classList.remove('touch-feedback');
+                    }, 300);
+                });
+            });
+            
+            // Initialize all animated elements with fade-in class
+            animatedElements.forEach(item => {
+                if (item.element) {
+                    item.element.classList.add('fade-in');
+                }
+            });
+            
+            // Trigger initial animation for hero section
+            setTimeout(() => {
+                const heroElements = [
+                    document.getElementById('logo'),
+                    document.getElementById('hero-title'),
+                    document.getElementById('hero-tagline'),
+                    document.getElementById('hero-buttons')
+                ];
+                
+                heroElements.forEach((el, index) => {
+                    if (el) {
+                        setTimeout(() => {
+                            el.classList.add('visible');
+                        }, index * 300);
+                    }
+                });
+            }, 500);
+            
+            // Prevent context menu on long press
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+            });
+            
+            // Console log for debugging
+            console.log("✅ Website loaded successfully with NEW GitHub Raw link!");
+            console.log("📥 NEW GitHub Raw Download Link: https://raw.githubusercontent.com/printyhubofc-ai/chinese-corner-app1/refs/heads/main/Chinese%20Corner.apk");
+            console.log("📱 Repository: printyhubofc-ai/chinese-corner-app1");
+            console.log("📄 File: Chinese Corner.apk (Latest Version)");
+            console.log("📞 WhatsApp: https://api.whatsapp.com/send?phone=9365709734");
+            console.log("📲 Call: tel:9365709734");
+            console.log("🎉 All download buttons now use the NEW GitHub repository!");
+        });
+    </script>
+</body>
+</html>
